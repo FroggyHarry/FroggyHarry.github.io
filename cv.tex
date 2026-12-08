@@ -1,116 +1,85 @@
-\documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\documentclass[10pt]{article}
+\usepackage[top=0.6in,bottom=0.55in,left=0.95in,right=0.95in]{geometry}
 \usepackage{amsmath,amssymb}
+\usepackage{microtype}
 \usepackage{enumitem}
 \usepackage{titlesec}
+\usepackage{xcolor}
 \usepackage[hidelinks]{hyperref}
 
-\pagestyle{plain}
+\definecolor{accent}{RGB}{30,60,110}
+\pagestyle{empty}
 \setlength{\parindent}{0pt}
-\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=4pt}
-\titleformat{\section}{\bfseries}{}{0pt}{\underline}
-\titlespacing*{\section}{0pt}{16pt}{8pt}
+\setlist[itemize]{leftmargin=1.2em,itemsep=1pt,topsep=2pt,parsep=0pt}
 
-\newcommand{\entry}[2]{\textbf{#1}\hfill #2\par}
-\newcommand{\project}[3]{\vspace{10pt}\textbf{#1}\par\vspace{4pt}Advisor: #2 \quad #3\par}
+% Section heading: small caps, accent colour, full-width rule
+\titleformat{\section}{\large\scshape\color{accent}}{}{0pt}{}[\vspace{-6pt}\color{accent}\rule{\textwidth}{0.6pt}]
+\titlespacing*{\section}{0pt}{9pt}{5pt}
+
+% \entry{title}{right}{second line}
+\newcommand{\entry}[3]{%
+  \textbf{#1}\hfill #2\par
+  \ifx&#3&\else{\small\itshape #3}\par\fi
+  \vspace{2pt}}
+\newcommand{\subhead}[1]{\vspace{2pt}{\bfseries #1}\par}
 
 \begin{document}
 
+% ---------- Header ----------
 \begin{center}
-{\bfseries Qingdao Chen}\\[4pt]
-\href{mailto:qchen154@ucr.edu}{\texttt{qchen154@ucr.edu}} \quad\textbar\quad \href{https://froggyharry.github.io}{\texttt{froggyharry.github.io}}\\[-2pt]
-\rule{0.45\textwidth}{0.4pt}\\[2pt]
-Department of Mathematics, University of California, Riverside, CA, USA
+  {\LARGE\bfseries Qingdao Chen}\\[6pt]
+  Department of Mathematics, University of California, Riverside, CA, USA\\[2pt]
+  \href{mailto:qingdao.chen@email.ucr.edu}{\texttt{qingdao.chen@email.ucr.edu}}
 \end{center}
 
-\section*{EDUCATION}
-\entry{Ph.D.\ in Mathematics, University of California, Riverside}{09/2026 -- Present}
+% ---------- Education ----------
+\section*{Education}
+\entry{Ph.D.\ in Mathematics, University of California, Riverside}{09/2026 -- Present}{Research Interests: PDE, Ergodic Theory}
+\entry{B.Sc.\ in Mathematics, University College London}{09/2023 -- 06/2026}{}
+
+% ---------- Research ----------
+\section*{Research}
+\entry{Ergodic Theory}{10/2026 -- Present}{Advisor: Prof.\ Zhenghe Zhang}
+\entry{Hypergeometric \& Heun Equation}{06/2025 -- 10/2025}{Advisor: Prof.\ Rod Halburd}
+\entry{Hadamard's Three-Lines Theorem}{06/2025}{Advisor: Prof.\ Carlo Marinelli}
+\entry{Duality of Banach Spaces}{01/2025 -- 08/2025}{Advisor: Dr.\ Yan-Long Fang}
+\entry{Sieve of Eratosthenes}{06/2024}{Advisor: Dr.\ Acosta Reche Alberto}
+
+% ---------- Teaching ----------
+\section*{Teaching}
+\entry{Teaching Assistant, University of California, Riverside}{Fall 2026}{Math 6B, Math 6LA}
+\entry{Private Tutoring}{2021 -- Present}{200+ hours: primary school, A-level, IB, AP and undergraduate courses}
+
+% ---------- Awards ----------
+\section*{Awards \& Activities}
 \begin{itemize}
-  \item Teaching Assistant: Math 6B, Math 6LA.
-  \item Research Interests: Functional Analysis, PDE, and Ergodic Theory.
-\end{itemize}
-\vspace{6pt}
-\entry{BSc in Mathematics, University College London}{09/2023 -- 06/2026}
-\begin{itemize}
-  \item GPA: 3.92
+  \item Highest grade in UCL Math Summer Research (Year 2) \hfill 06/2025
+  \item Third Prize, 2025 Poster Competition, UCL Department of Mathematics \hfill 11/2025
+  \item Founder of the Math Society in high school \hfill 2021 -- 2022
+  \item Lead vocalist of a band
 \end{itemize}
 
-\section*{RESEARCH}
-\project{Ergodic Theory}{Prof.\ Zhenghe Zhang}{09/2026 -- Present}
+% ---------- Reading ----------
+\section*{Independent Reading}
+\subhead{Analysis}
 \begin{itemize}
-  \item Studied invariant measures of measure-preserving systems: Poincar\'e recurrence and the existence of invariant measures via the Krylov--Bogolyubov theorem.
-  \item Studied ergodicity: ergodic measures as extreme points of the set of invariant measures, unique ergodicity (e.g.\ irrational rotations of the circle), and equivalent characterizations of ergodicity.
-  \item Proved the von Neumann mean ergodic theorem and the Birkhoff pointwise ergodic theorem, relating time averages to space averages.
-  \item Studied topological dynamics, Haar measures, and almost periodic systems (minimal translations on compact groups) and their connection with almost periodic sequences.
+  \item W.~Rudin. \textit{Real and Complex Analysis}, 3rd ed., 1987.
+  \item W.~Rudin. \textit{Functional Analysis}, 2nd ed., 1991.
+  \item N.~Dunford and J.~T.~Schwartz. \textit{Linear Operators, Part I: General Theory}, 1958.
 \end{itemize}
-
-\project{Duality of Banach Spaces}{Dr.\ Yan-Long Fang}{01/2025 -- 06/2026}
+\subhead{Ergodic Theory}
 \begin{itemize}
-  \item Conducted an in-depth study of duality of Banach spaces, focusing on sequence spaces such as $\ell^p$ and their duals.
-  \item Demonstrated that $(\ell^p)^* \cong \ell^q$ for $1<p<\infty$ via an isometric isomorphism constructed using H\"older's inequality, and established $(\ell^\infty)^* \cong ba(\Omega,\mathcal{A})$ for countable $\Omega$, where $ba$ denotes the space of bounded linear charges.
-  \item Applied tools including the Hahn--Banach theorem and natural embeddings to analyze reflexivity and structural properties, highlighting the critical role of separability and the limitations of representing functionals in $\ell^\infty$.
-  \item Our findings uncover previously unrecognized duality relationships and the geometric structure of Banach spaces.
+  \item Z.~Zhang. \textit{Ergodic Theory Lecture Notes}, University of California, Riverside.
 \end{itemize}
-
-\project{Hypergeometric \& Heun Equation}{Prof.\ Rod Halburd}{06/2025 -- 06/2026}
+\subhead{Algebra}
 \begin{itemize}
-  \item Investigated Riemann's differential equation---a second-order linear ODE with three regular singular points---and demonstrated its reduction to the hypergeometric equation via M\"obius transformation, mapping singularities to $0$, $1$, and $\infty$.
-  \item Derived series and integral representations of its general solutions, and established that the anharmonic group yields 24 distinct solutions expressible in terms of any single solution.
-  \item Extended this framework to the Heun equation, which possesses four regular singularities and introduces an accessory parameter $q$ and the other uncontrollable parameter.
-  \item Applied the Heun equation to separate variables in the Teukolsky equation, contributing to the study of black hole perturbations.
-  \item Studied the Teukolsky equation, used separation of variables to decompose it into two ODEs, and found that one of them can be transformed into the Heun equation.
-  \item Expanded solutions of the Heun equation in terms of hypergeometric functions.
+  \item S.~Axler. \textit{Linear Algebra Done Right}, 4th ed., 2024.
 \end{itemize}
-
-\project{Hadamard's Three-Lines Theorem}{Prof.\ Carlo Marinelli}{06/2025 -- 06/2025}
+\subhead{ODE}
 \begin{itemize}
-  \item Proved and applied Hadamard's three-lines theorem to establish convexity properties of analytic functions on vertical strips, demonstrating its use in deriving classical inequalities such as the AM--GM and H\"older's inequality.
-  \item Contributed to a deeper understanding of maximum modulus principles and their extensions in complex analysis.
-  \item Highlights how complex analysis turns extremal problems into boundary questions and reveals unexpected links between analytic inequalities and the geometry of the complex plane.
-\end{itemize}
-
-\project{Sieve of Eratosthenes}{Dr.\ Acosta Reche Alberto}{06/2024 -- 06/2024}
-\begin{itemize}
-  \item Conducted research on the prime-counting function $\pi(x)$, detailing its computation via the Sieve of Eratosthenes and analyzing its asymptotic behavior through Chebyshev's inequality and the Prime Number Theorem.
-\end{itemize}
-
-\section*{INDEPENDENT READING}
-\textbf{Analysis:}
-\begin{itemize}
-  \item Rudin, W. (1987). \textit{Real and Complex Analysis}, 3rd ed.
-  \item Rudin, W. (1991). \textit{Functional Analysis} (2nd ed.).
-  \item Dunford, N. \& Schwartz, J. T. (1958). \textit{Linear Operators, Part I: General Theory}.
-\end{itemize}
-\vspace{6pt}
-\textbf{Ergodic Theory:}
-\begin{itemize}
-  \item Zhang, Z. \textit{Ergodic Theory Lecture Notes}. University of California, Riverside.
-\end{itemize}
-\vspace{6pt}
-\textbf{Algebra:}
-\begin{itemize}
-  \item Axler, S. (2024). \textit{Linear Algebra Done Right} (4th ed.).
-\end{itemize}
-\vspace{6pt}
-\textbf{ODE:}
-\begin{itemize}
-  \item Z. Nasipak. (Dec 2024). \textit{Monodromy eigenvalues of the radial Teukolsky equation and their connection to the renormalized angular momentum.} arXiv:2412.06503 [gr-qc].
-  \item P.-L. Giscard and A. Tamar. (Oct 2020). \textit{Elementary Integral Series for Heun Functions. With an Application to Black-Hole Perturbation Theory.} arXiv:2010.03919 [math-ph].
-  \item R. Halburd. (2017). \textit{Analysis and Mathematical Physics.} (Chapter 4 - Special Functions)
-\end{itemize}
-
-\section*{TEACHING}
-\begin{itemize}
-  \item Teaching Assistant, UC Riverside: Math 6B and Math 6LA, Fall 2026.
-  \item 200+ hours of math teaching experience (primary school, A-level, IB, AP and undergraduate courses), 2021 -- Present.
-\end{itemize}
-
-\section*{AWARDS \& ACTIVITIES}
-\begin{itemize}
-  \item Highest grade in UCL Math Summer Research (Year 2), 06/2025
-  \item Third Prize of 2025 Poster Competition in Math Department, 11/2025
-  \item Founder of Math Society in high school, 2021 -- 2022
-  \item Pro singer! (A band's vocalist)
+  \item Z.~Nasipak. \textit{Monodromy eigenvalues of the radial Teukolsky equation and their connection to the renormalized angular momentum}. arXiv:2412.06503 [gr-qc], 2024.
+  \item P.-L.~Giscard and A.~Tamar. \textit{Elementary integral series for Heun functions, with an application to black-hole perturbation theory}. arXiv:2010.03919 [math-ph], 2020.
+  \item R.~Halburd. \textit{Analysis and Mathematical Physics}, Chapter 4: Special Functions, 2017.
 \end{itemize}
 
 \end{document}
